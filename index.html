@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Modal Mastery: Practice Modal Verbs Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #1a2a3a 0%, #0f1a24 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+
+        /* main game card */
+        .game-container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 2.5rem;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        /* header area */
+        .game-header {
+            background: #2c3e4e;
+            padding: 1.5rem 2rem;
+            color: white;
+            text-align: center;
+            border-bottom: 4px solid #ffb347;
+        }
+
+        .game-header h1 {
+            font-size: 1.9rem;
+            letter-spacing: -0.5px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .game-header h1 span {
+            background: #ffb347;
+            font-size: 1.3rem;
+            padding: 0.2rem 0.8rem;
+            border-radius: 50px;
+            color: #1e2f3a;
+        }
+
+        .sub {
+            font-size: 0.9rem;
+            margin-top: 8px;
+            opacity: 0.85;
+            font-weight: 500;
+        }
+
+        /* stats bar */
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            background: #edf2f7;
+            padding: 0.8rem 2rem;
+            border-bottom: 1px solid #cbd5e1;
+            font-weight: 600;
+            color: #1e2f3a;
+        }
+
+        .score-box, .q-counter {
+            background: white;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        /* question area */
+        .quiz-body {
+            padding: 2rem 2rem 1.5rem;
+        }
+
+        .question-text {
+            background: #f8fafc;
+            padding: 1.6rem;
+            border-radius: 1.5rem;
+            font-size: 1.55rem;
+            font-weight: 600;
+            color: #0f172a;
+            line-height: 1.4;
+            margin-bottom: 2rem;
+            border-left: 8px solid #ffb347;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .options-area {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 60px;
+            padding: 0.9rem 1.5rem;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #1e293b;
+        }
+
+        .option:hover {
+            background: #fef9e6;
+            border-color: #ffb347;
+            transform: translateX(5px);
+        }
+
+        .option input {
+            margin-right: 1rem;
+            transform: scale(1.1);
+            accent-color: #ffb347;
+            cursor: pointer;
+        }
+
+        .option label {
+            cursor: pointer;
+            flex: 1;
+        }
+
+        /* feedback panel */
+        .feedback {
+            background: #f1f5f9;
+            border-radius: 1.2rem;
+            padding: 1rem 1.5rem;
+            margin: 0.5rem 0 1.5rem 0;
+            border-left: 6px solid #94a3b8;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+
+        .feedback.correct {
+            background: #e0f2e9;
+            border-left-color: #2e7d64;
+            color: #115c43;
+        }
+
+        .feedback.wrong {
+            background: #ffe8e6;
+            border-left-color: #c2410c;
+            color: #9b2c1d;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        button {
+            border: none;
+            background: #2c3e4e;
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        button:hover {
+            background: #1f2f3c;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        .next-btn {
+            background: #ffb347;
+            color: #2c3e4e;
+        }
+
+        .next-btn:hover {
+            background: #ff9f1c;
+        }
+
+        .reset-btn {
+            background: #475569;
+        }
+
+        .reset-btn:hover {
+            background: #334155;
+        }
+
+        .end-screen {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .end-screen h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .restart-btn {
+            background: #ffb347;
+            font-size: 1.2rem;
+            padding: 0.8rem 2rem;
+            margin-top: 1rem;
+        }
+
+        footer {
+            background: #f1f5f9;
+            text-align: center;
+            padding: 0.8rem;
+            font-size: 0.75rem;
+            color: #4b5563;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        @media (max-width: 550px) {
+            .quiz-body {
+                padding: 1.5rem;
+            }
+            .question-text {
+                font-size: 1.25rem;
+                padding: 1.2rem;
+            }
+            .option {
+                padding: 0.7rem 1rem;
+            }
+            .stats-bar {
+                padding: 0.6rem 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="game-container" id="gameRoot">
+    <div class="game-header">
+        <h1>🎯 MODAL MASTERY <span>Game</span></h1>
+        <div class="sub">must, can, could, might, shall, should & more — practice the rules!</div>
+    </div>
+    <div class="stats-bar">
+        <div class="score-box">⭐ Score: <span id="scoreValue">0</span></div>
+        <div class="q-counter">📋 Question <span id="currentQNumber">1</span> / <span id="totalQCount">12</span></div>
+    </div>
+    <div id="dynamicContent" class="quiz-body">
+        <!-- dynamic content injected via JS -->
+        <div style="text-align: center; padding: 2rem;">Loading challenge...</div>
+    </div>
+    <footer>
+        📚 Based on modal rules: obligation, permission, ability, logical conclusions, suggestions & criticism.
+    </footer>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // QUESTION BANK - practicing modal verbs rules from the module
+    // each question covers real usage: prohibition, necessity, ability,
+    // logical certainty, offer, suggestion, recommendation, past criticism, etc.
+    // --------------------------------------------------------------
+    const QUESTIONS = [
+        {
+            text: "You _____ talk loudly in the library. It's strictly forbidden by the rules.",
+            options: ["mustn't", "don't have to", "couldn't", "may"],
+            correct: "mustn't",
+            explanation: "🚫 PROHIBITION: 'mustn't' / 'can't' express that something is forbidden by rules or law. The library rule forbids loud talking."
+        },
+        {
+            text: "We already have plenty of bread at home, so you _____ buy any extra.",
+            options: ["must", "needn't", "should", "might"],
+            correct: "needn't",
+            explanation: "✨ NO NECESSITY: 'needn't' / 'don't have to' express absence of obligation. It's not required to buy more bread."
+        },
+        {
+            text: "Lisa is talented — she _____ speak three languages fluently.",
+            options: ["can", "could", "must", "may"],
+            correct: "can",
+            explanation: "💪 ABILITY (PRESENT): 'can' expresses the ability to do something in the present/future. She has the skill right now."
+        },
+        {
+            text: "When I was a child, I _____ run very fast, but now I'm slower.",
+            options: ["can", "could", "must", "should"],
+            correct: "could",
+            explanation: "⏪ PAST ABILITY: 'could' is used to express general ability in the past. (was able to run fast)."
+        },
+        {
+            text: "He looks extremely pale and keeps coughing. He _____ be seriously ill.",
+            options: ["must", "can", "should", "might"],
+            correct: "must",
+            explanation: "🔍 LOGICAL CONCLUSION (CERTAINTY): 'must' shows strong confidence that something is true based on evidence. The symptoms strongly suggest illness."
+        },
+        {
+            text: "_____ I open the window? It's really stuffy in this room.",
+            options: ["May", "Must", "Shall", "Should"],
+            correct: "May",
+            explanation: "🙏 PERMISSION (POLITE): 'May' is formal and polite to ask for permission. 'Can' could also be used, but 'May' is perfectly correct here."
+        },
+        {
+            text: "You _____ send the report today if you're busy. It's not urgent; Monday is fine.",
+            options: ["don't have to", "mustn't", "need", "shall"],
+            correct: "don't have to",
+            explanation: "❌ LACK OF OBLIGATION: 'don't have to / don't need to' mean no necessity. You are free to do it or not."
+        },
+        {
+            text: "She _____ have apologised for her rude comment, but she didn't say sorry at all.",
+            options: ["should", "would", "might", "could"],
+            correct: "should",
+            explanation: "⚠️ CRITICISM / PAST ADVICE: 'should have + past participle' expresses regret or criticism about a past action that didn't happen. It was the right thing to do."
+        },
+        {
+            text: "_____ I carry your luggage for you? It looks heavy.",
+            options: ["Shall", "Could", "Should", "May"],
+            correct: "Shall",
+            explanation: "💡 OFFER (1st person): 'Shall I ...?' is used to make an offer or suggestion (especially British English). Polite and helpful."
+        },
+        {
+            text: "The sky is getting dark and cloudy. It _____ rain later, so bring an umbrella.",
+            options: ["might", "must", "can", "should"],
+            correct: "might",
+            explanation: "🌦️ POSSIBILITY (PRESENT/FUTURE): 'might / may / could' express that something is possible but not certain. There's a chance of rain."
+        },
+        {
+            text: "That _____ be John at the door — he's on a business trip in Berlin this week.",
+            options: ["can't", "mustn't", "may not", "shouldn't"],
+            correct: "can't",
+            explanation: "🚫 IMPOSSIBILITY (LOGICAL): 'can't' / 'couldn't' show that something is impossible based on facts. John is abroad, so it's not him."
+        },
+        {
+            text: "You are visiting Paris for the first time — you absolutely _____ see the Eiffel Tower.",
+            options: ["should", "can", "mustn't", "had better"],
+            correct: "should",
+            explanation: "✅ RECOMMENDATION / ADVICE: 'should/ought to' give advice or express what is a good idea. Visiting the Eiffel Tower is highly recommended."
+        }
+    ];
+
+    // GAME STATE
+    let currentIndex = 0;          // 0-based index of current question
+    let score = 0;
+    let answered = false;           // whether current question already answered (prevents multiple scoring)
+    let selectedOptionValue = null; // store currently selected answer string
+
+    // DOM elements
+    const dynamicContainer = document.getElementById("dynamicContent");
+    const scoreSpan = document.getElementById("scoreValue");
+    const currentQSpan = document.getElementById("currentQNumber");
+    const totalQSpan = document.getElementById("totalQCount");
+
+    const totalQuestions = QUESTIONS.length;
+    totalQSpan.textContent = totalQuestions;
+
+    // Helper to update score UI
+    function updateScoreUI() {
+        scoreSpan.textContent = score;
+    }
+
+    // Render current question and all interactive parts
+    function renderQuestion() {
+        if (currentIndex >= totalQuestions) {
+            // Game finished — show end screen with final score & restart
+            showEndScreen();
+            return;
+        }
+
+        const qData = QUESTIONS[currentIndex];
+        // build fresh HTML
+        let html = `
+            <div class="question-text">📌 ${escapeHtml(qData.text)}</div>
+            <div class="options-area" id="optionsArea">
+        `;
+
+        // generate option buttons (radio style)
+        qData.options.forEach((opt, idx) => {
+            const optId = `opt_${currentIndex}_${idx}`;
+            const isChecked = (selectedOptionValue === opt) ? 'checked' : '';
+            html += `
+                <div class="option" data-opt-value="${escapeAttr(opt)}">
+                    <input type="radio" name="modalOption" id="${optId}" value="${escapeAttr(opt)}" ${isChecked}>
+                    <label for="${optId}">${escapeHtml(opt)}</label>
+                </div>
+            `;
+        });
+
+        html += `
+            </div>
+            <div class="feedback" id="feedbackArea">
+                💡 Select an answer and click <strong>CHECK ANSWER</strong>.
+            </div>
+            <div class="action-buttons">
+                <button id="checkAnswerBtn" class="check-btn">✅ Check Answer</button>
+                <button id="resetGameBtn" class="reset-btn">🔄 Restart Game</button>
+            </div>
+        `;
+
+        dynamicContainer.innerHTML = html;
+
+        // attach radio change listeners to keep track of selected value
+        const radioButtons = document.querySelectorAll('input[name="modalOption"]');
+        radioButtons.forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                selectedOptionValue = e.target.value;
+            });
+        });
+
+        // pre-select if any previous selection (in case of navigation? only from answered state reset)
+        if (selectedOptionValue) {
+            const matchingRadio = document.querySelector(`input[name="modalOption"][value="${escapeAttr(selectedOptionValue)}"]`);
+            if (matchingRadio) matchingRadio.checked = true;
+        }
+
+        // attach check button handler
+        const checkBtn = document.getElementById("checkAnswerBtn");
+        checkBtn.addEventListener("click", () => handleAnswer());
+
+        // attach reset button handler
+        const resetBtn = document.getElementById("resetGameBtn");
+        resetBtn.removeEventListener("click", resetGame); // avoid duplicates
+        resetBtn.addEventListener("click", resetGame);
+    }
+
+    // function to handle answer checking and scoring
+    function handleAnswer() {
+        if (answered) {
+            // already answered this question, show gentle reminder
+            const feedbackDiv = document.getElementById("feedbackArea");
+            if (feedbackDiv) {
+                feedbackDiv.innerHTML = `⚠️ You already answered this question! Click "Next Question" to continue.`;
+                feedbackDiv.classList.add("wrong");
+                feedbackDiv.classList.remove("correct");
+            }
+            return;
+        }
+
+        // get selected value
+        if (!selectedOptionValue) {
+            const feedbackDiv = document.getElementById("feedbackArea");
+            feedbackDiv.innerHTML = `❓ Please select an answer before checking.`;
+            feedbackDiv.classList.add("wrong");
+            feedbackDiv.classList.remove("correct");
+            return;
+        }
+
+        const currentQ = QUESTIONS[currentIndex];
+        const isCorrect = (selectedOptionValue === currentQ.correct);
+
+        // update score if correct and not yet answered
+        if (isCorrect) {
+            score++;
+            updateScoreUI();
+        }
+
+        // mark as answered
+        answered = true;
+
+        // build feedback message with rule explanation
+        const correctAnswerText = currentQ.correct;
+        const userAnswerText = selectedOptionValue;
+        let feedbackMsg = "";
+        if (isCorrect) {
+            feedbackMsg = `✅ CORRECT! "${userAnswerText}" is right. ${currentQ.explanation}`;
+        } else {
+            feedbackMsg = `❌ INCORRECT. You chose "${userAnswerText}". The correct modal is "${correctAnswerText}". ${currentQ.explanation}`;
+        }
+
+        const feedbackDiv = document.getElementById("feedbackArea");
+        feedbackDiv.innerHTML = feedbackMsg;
+        if (isCorrect) {
+            feedbackDiv.classList.add("correct");
+            feedbackDiv.classList.remove("wrong");
+        } else {
+            feedbackDiv.classList.add("wrong");
+            feedbackDiv.classList.remove("correct");
+        }
+
+        // disable all radio buttons after answering
+        const allRadios = document.querySelectorAll('input[name="modalOption"]');
+        allRadios.forEach(radio => {
+            radio.disabled = true;
+        });
+
+        // replace "Check Answer" button with "Next Question" button, keep reset
+        const actionContainer = document.querySelector(".action-buttons");
+        const checkBtn = document.getElementById("checkAnswerBtn");
+        if (checkBtn && actionContainer) {
+            // create Next button
+            const nextBtn = document.createElement("button");
+            nextBtn.id = "nextQuestionBtn";
+            nextBtn.className = "next-btn";
+            nextBtn.textContent = "➡️ Next Question";
+            // replace check button with next
+            checkBtn.replaceWith(nextBtn);
+            nextBtn.addEventListener("click", () => {
+                // move to next question
+                goToNextQuestion();
+            });
+        }
+    }
+
+    function goToNextQuestion() {
+        // move to next question, reset answered flag & selection
+        if (currentIndex + 1 < totalQuestions) {
+            currentIndex++;
+            selectedOptionValue = null;
+            answered = false;
+            renderQuestion();
+            updateCounterAndScoreDisplay();
+        } else {
+            // this was the last question -> finish quiz
+            currentIndex++; // mark as finished
+            renderQuestion(); // will detect finished and show end screen instead
+        }
+    }
+
+    function updateCounterAndScoreDisplay() {
+        if (currentIndex < totalQuestions) {
+            currentQSpan.textContent = currentIndex + 1;
+        } else {
+            currentQSpan.textContent = totalQuestions;
+        }
+        scoreSpan.textContent = score;
+    }
+
+    // Show final results screen with option to restart
+    function showEndScreen() {
+        const percentage = Math.round((score / totalQuestions) * 100);
+        let message = "";
+        if (percentage === 100) message = "🏆 Perfect mastery! You know modals inside out! 🎉";
+        else if (percentage >= 75) message = "🌟 Great job! You have solid modal verb skills!";
+        else if (percentage >= 50) message = "📚 Good effort! Review some rules and try again to level up!";
+        else message = "💪 Keep practicing! Modals take time — review the rules and try again!";
+
+        dynamicContainer.innerHTML = `
+            <div class="end-screen">
+                <h2>🏁 Quiz Completed!</h2>
+                <div style="font-size: 3rem; margin: 1rem;">⭐ ${score} / ${totalQuestions} ⭐</div>
+                <p style="font-size: 1.2rem; margin-bottom: 1rem;">${message}</p>
+                <button id="finalRestartBtn" class="restart-btn">🔄 Play Again → Master Modals</button>
+            </div>
+        `;
+        const restartFinalBtn = document.getElementById("finalRestartBtn");
+        if (restartFinalBtn) {
+            restartFinalBtn.addEventListener("click", () => resetGame());
+        }
+        // also update counter display
+        currentQSpan.textContent = totalQuestions;
+        scoreSpan.textContent = score;
+    }
+
+    // full reset game state
+    function resetGame() {
+        currentIndex = 0;
+        score = 0;
+        answered = false;
+        selectedOptionValue = null;
+        updateScoreUI();
+        currentQSpan.textContent = 1;
+        totalQSpan.textContent = totalQuestions;
+        renderQuestion();
+        // ensure focus and clear any leftover status
+    }
+
+    // Helper: escape HTML to avoid injection
+    function escapeHtml(str) {
+        if (!str) return "";
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    function escapeAttr(str) {
+        if (!str) return "";
+        return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    // initial load: set counter and first question
+    function initGame() {
+        currentIndex = 0;
+        score = 0;
+        answered = false;
+        selectedOptionValue = null;
+        updateScoreUI();
+        currentQSpan.textContent = 1;
+        totalQSpan.textContent = totalQuestions;
+        renderQuestion();
+    }
+
+    // start game
+    initGame();
+</script>
+</body>
+</html>
